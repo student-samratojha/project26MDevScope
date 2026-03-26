@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Result</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-[#14142B] via-[#111827] to-[#0F172A] min-h-screen text-white p-6">
+
+<div class="max-w-7xl mx-auto bg-[#1C1C2E] rounded-3xl shadow-2xl overflow-hidden grid grid-cols-12 min-h-[90vh]">
+
+<!-- Sidebar -->
+<div class="col-span-1 bg-[#0b0b0b] flex flex-col items-center py-6 gap-6 justify-between border-r border-white/5">
+
+  <img src="<%= profile.avatar_url %>" class="w-12 h-12 rounded-full border border-white/20">
+
+  <a href="/secure/user"
+    class="mt-6  text-xs tracking-widest text-zinc-400 hover:text-white transition">
+    BACK
+  </a>
+
+</div>
+
+  <!-- Main -->
+  <div class="col-span-11 grid grid-cols-12 gap-6 p-6">
+
+    <!-- Profile -->
+    <div class="col-span-3 bg-[#25253A] rounded-2xl p-6">
+
+      <img src="<%= profile.avatar_url %>" class="w-28 h-28 rounded-full mx-auto border-4 border-white">
+
+      <h2 class="text-2xl font-bold text-center mt-4">
+        <%= profile.name || profile.login %>
+      </h2>
+
+      <p class="text-gray-400 text-center">@<%= profile.login %></p>
+
+      <p class="text-sm text-gray-500 mt-4 text-center">
+        <%= profile.bio || "GitHub Developer Profile" %>
+      </p>
+
+      <div class="mt-6 space-y-2 text-sm text-gray-400">
+
+        <p>📍 <%= profile.location || "Not Available" %></p>
+        <p>🏢 <%= profile.company || "Not Available" %></p>
+        <p>🌐 <%= profile.blog || "Not Available" %></p>
+        <p>🐦 <%= profile.twitter_username || "Not Available" %></p>
+        <p>📅 Joined: <%= new Date(profile.created_at).toDateString() %></p>
+
+      </div>
+
+      <div class="mt-6 flex gap-3">
+
+        <a href="<%= profile.html_url %>" target="_blank"
+          class="flex-1 bg-blue-600 text-center py-2 rounded-lg hover:bg-blue-700 transition">
+          GitHub
+        </a>
+
+        <form action="/profile/save" method="POST" class="flex-1">
+          <input type="hidden" name="id" value="<%= id %>">
+          <button class="w-full bg-purple-600 py-2 rounded-lg hover:bg-purple-700 transition">
+            Save
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- Center -->
+    <div class="col-span-6 space-y-6">
+
+      <!-- Stats -->
+      <div class="bg-[#25253A] rounded-2xl p-6">
+
+        <h2 class="text-lg font-semibold mb-4">Developer Statistics</h2>
+
+        <div class="grid grid-cols-4 gap-4">
+
+          <div class="bg-[#1C1C2E] p-4 rounded-xl text-center">
+            <p class="text-gray-400">Followers</p>
+            <h3 class="text-2xl text-green-400"><%= profile.followers %></h3>
+          </div>
+
+          <div class="bg-[#1C1C2E] p-4 rounded-xl text-center">
+            <p class="text-gray-400">Following</p>
+            <h3 class="text-2xl text-blue-400"><%= profile.following %></h3>
+          </div>
+
+          <div class="bg-[#1C1C2E] p-4 rounded-xl text-center">
+            <p class="text-gray-400">Repos</p>
+            <h3 class="text-2xl text-purple-400"><%= profile.public_repos %></h3>
+          </div>
+
+          <div class="bg-[#1C1C2E] p-4 rounded-xl text-center">
+            <p class="text-gray-400">Gists</p>
+            <h3 class="text-2xl text-pink-400"><%= profile.public_gists %></h3>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Repositories -->
+      <div class="bg-[#25253A] rounded-2xl p-6">
+
+        <h2 class="text-lg font-semibold mb-4">Top Repositories</h2>
+
+        <div class="grid grid-cols-2 gap-4">
+
+          <% repos.slice(0,4).forEach(repo => { %>
+            <div class="border border-purple-500 rounded-xl p-4 hover:bg-[#1C1C2E] transition">
+
+              <h3 class="font-bold text-lg"><%= repo.name %></h3>
+
+              <p class="text-sm text-gray-400 mt-2">
+                <%= repo.description || "No Description" %>
+              </p>
+
+             <div class="mt-3 flex justify-between items-center text-xs text-gray-500">
+
+  <div class="flex gap-3">
+    <span>⭐ <%= repo.stargazers_count %></span>
+    <span>🍴 <%= repo.forks_count %></span>
+    <span><%= repo.language || "N/A" %></span>
+  </div>
+
+  <a href="<%= repo.html_url %>" target="_blank"
+    class="px-3 py-1 bg-blue-600 text-white rounded-full text-xs hover:bg-blue-700 transition">
+    Open
+  </a>
+
+</div>
+
+            </div>
+          <% }) %>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right -->
+    <div class="col-span-3 space-y-6">
+
+      <!-- Languages -->
+      <div class="bg-[#25253A] rounded-2xl p-6">
+
+        <h2 class="text-lg font-semibold mb-4">Languages</h2>
+
+        <div class="space-y-3">
+
+          <% repos.slice(0,5).forEach(repo => { %>
+            <div class="bg-[#1C1C2E] p-3 rounded-lg flex justify-between">
+              <span><%= repo.language || "Unknown" %></span>
+              <span>⭐ <%= repo.stargazers_count %></span>
+            </div>
+          <% }) %>
+
+        </div>
+
+      </div>
+
+      <!-- Extra Info -->
+      <div class="bg-[#25253A] rounded-2xl p-6 space-y-3">
+
+        <p>🔗 URL:
+          <a href="<%= profile.html_url %>" target="_blank" class="text-blue-400">
+            Profile Link
+          </a>
+        </p>
+
+        <p>🕒 Updated:
+          <%= new Date(profile.updated_at).toDateString() %>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

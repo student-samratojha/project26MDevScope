@@ -1,0 +1,24 @@
+const express = require("express");
+const app = express();
+require("dotenv").config();
+const cookieParser = require("cookie-parser");
+const path = require("path");
+const connect = require("./db/db");
+const authRoutes = require("./routes/auth.routes");
+const secureRoutes = require("./routes/secure.routes");
+const githubRoutes = require("./routes/github.routes");
+const savedRoutes = require("./routes/saved.routes");
+connect();
+app.use(cookieParser());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.set("view engine", "ejs");
+app.use(express.static(path.join(__dirname, "../public")));
+app.use("/auth", authRoutes);
+app.use("/secure", secureRoutes);
+app.use("/github", githubRoutes);
+app.use("/profile", savedRoutes);
+app.get("/", (req, res) => {
+  res.render("index");
+});
+module.exports = app;

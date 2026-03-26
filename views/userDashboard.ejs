@@ -1,0 +1,99 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#0a0a0a] min-h-screen text-white overflow-x-hidden relative font-sans p-6 md:p-12">
+
+  <!-- Background -->
+  <div class="absolute top-[-10%] left-[-10%] w-[60%] h-[40%] bg-blue-600/20 rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[40%] bg-purple-600/20 rounded-full blur-[120px]"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+   <div class="flex items-center justify-between mb-12">
+      <div>
+        <h1 class="text-5xl md:text-6xl font-semibold tracking-tight text-white mb-3">
+          Welcome, <%= user.name %><span class="text-zinc-500">.</span>
+        </h1>
+        <p class="text-zinc-400 text-lg font-light leading-relaxed">Manage your search intelligence and curated developer profiles.</p>
+      </div>
+      <form action="/auth/logout" method="GET">
+        <button class="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 text-sm font-medium hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 transition">
+          Logout
+        </button>
+      </form>
+    </div>
+    <!-- Search -->
+    <div class="relative w-full max-w-3xl mb-16">
+      <form action="/github/search" method="POST" class="relative">
+        <input type="text" name="username" placeholder="Search GitHub username..."
+          class="w-full px-8 py-5 rounded-full bg-black/40 border border-white/10 text-white text-lg outline-none">
+
+        <button class="absolute right-2 top-2 bottom-2 bg-white text-black px-8 rounded-full font-bold">
+          Analyze
+        </button>
+      </form>
+    </div>
+
+    <!-- Saved Profiles -->
+    <div>
+      <h2 class="text-3xl font-semibold mb-8">Saved Profiles</h2>
+
+      <% if(savedProfiles.length > 0){ %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <% savedProfiles.forEach(profile => { %>
+
+            <div class="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-2xl hover:bg-white/10 transition shadow-xl">
+
+              <div class="flex items-center gap-4 mb-5">
+                <img src="<%= profile.avatar %>" class="w-16 h-16 rounded-full border border-white/20">
+
+                <div>
+                  <h3 class="text-xl font-semibold"><%= profile.githubUsername %></h3>
+                  <p class="text-sm text-zinc-400"><%= profile.profileName %></p>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-sm text-zinc-300 mb-5">
+                <p>👥 Followers: <%= profile.followers %></p>
+                <p>🔁 Following: <%= profile.following %></p>
+                <p>📦 Repositories: <%= profile.repos %></p>
+              </div>
+
+              <div class="flex items-center justify-center gap-3">
+
+                <form action="<%= profile.profileUrl %>" method="GET"target="_blank" class="w-full">
+              <button class="w-full px-6 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition">
+                  View
+              </button>
+                </form>
+                <form action="/deleteProfile/<%= profile._id %>" method="POST"class='w-full'>
+                  <button class="w-full px-6 py-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 text-sm font-medium hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 transition">
+                    Delete
+                  </button>
+                </form>
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+      <% } else { %>
+
+        <div class="p-10 rounded-3xl bg-white/5 border border-white/10 text-center text-zinc-500">
+          No saved profiles yet.
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
